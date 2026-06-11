@@ -1,0 +1,365 @@
+# Multi Vendor E-Commerce Backend API
+
+## Project Overview
+
+The Multi Vendor E-Commerce Backend is a RESTful API built using FastAPI. It provides a complete backend solution for a multi-vendor shopping platform where administrators, vendors, and customers can perform their respective operations securely.
+
+The project implements JWT Authentication, Role-Based Access Control (RBAC), Product Management, Cart Management, Order Processing, Payment Handling, Inventory Tracking, Reviews & Ratings, Wishlist Management, Reports, Search & Filters, and Audit Logging.
+
+---
+
+## Technology Stack
+
+* Python 3.x
+* FastAPI
+* SQLAlchemy ORM
+* MySQL
+* Alembic
+* Pydantic
+* JWT Authentication
+* Uvicorn
+
+---
+
+## Features
+
+### Authentication & Authorization
+
+* User Registration
+* User Login
+* JWT Access Token
+* Refresh Token
+* Change Password
+* Forgot Password
+* Reset Password
+* Role-Based Access Control (RBAC)
+
+### Vendor Management
+
+* Create Vendor Profile
+* View Vendor Profile
+* Update Vendor Profile
+* Vendor Dashboard
+
+### Category Management
+
+* Create Category
+* View Categories
+* Update Category
+* Delete Category
+
+### Product Management
+
+* Create Product
+* Get Product
+* Update Product
+* Delete Product
+* Product Listing
+
+### Cart Management
+
+* Add to Cart
+* View Cart
+* Remove from Cart
+
+### Order Management
+
+* Place Order
+* Order History
+* Order Details
+* Cancel Order
+
+### Payment Management
+
+* Make Payment
+* Payment History
+
+### Inventory Management
+
+* Stock In
+* Stock Out
+* Inventory Logs
+
+### Reviews & Ratings
+
+* Add Review
+* Update Review
+* Delete Review
+* View Reviews
+
+### Wishlist Management
+
+* Add to Wishlist
+* View Wishlist
+* Remove from Wishlist
+
+### Reports & Analytics
+
+* Admin Dashboard
+* Vendor Dashboard
+
+### Search & Filters
+
+* Product Search
+* Category Filter
+* Vendor Filter
+* Price Filter
+* Pagination
+* Sorting
+
+### Audit Logs
+
+* User Login
+* Product Creation
+* Product Update
+* Product Delete
+* Order Creation
+* Order Cancellation
+
+---
+
+## Project Structure
+
+```
+app/
+│
+├── core/
+├── database/
+├── models/
+├── repository/
+├── routers/
+├── schemas/
+├── services/
+├── migrations/
+├── dependencies.py
+├── config.py
+└── main.py
+```
+
+---
+
+## Database Tables
+
+* roles
+* users
+* vendors
+* categories
+* products
+* carts
+* cart_items
+* orders
+* order_items
+* payments
+* inventory_logs
+* reviews
+* wishlists
+* audit_logs
+* alembic_version
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone <repository_url>
+cd multi_vendor_ecommerce
+```
+
+### Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Activate Virtual Environment
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Database Configuration
+
+Update your `.env` file:
+
+```env
+DATABASE_URL=mysql+pymysql://username:password@localhost:3306/multi_vendor_ecommerce_db
+
+SECRET_KEY=your_secret_key
+
+ALGORITHM=HS256
+
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+```
+
+---
+
+## Run Database Migrations
+
+```bash
+alembic upgrade head
+```
+
+---
+
+## Run the Application
+
+```bash
+uvicorn app.main:app --reload
+```
+
+---
+
+## Swagger Documentation
+
+After starting the server, open:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+ReDoc:
+
+```
+http://127.0.0.1:8000/redoc
+```
+
+---
+
+## Authentication
+
+The application uses JWT Authentication.
+
+1. Register User
+2. Login
+3. Click Authorize in Swagger
+4. Enter Username and Password
+5. Access Protected APIs
+
+---
+
+## Roles
+
+| Role        | Role ID |
+| ----------- | ------- |
+| Super Admin | 1       |
+| Vendor      | 2       |
+| Customer    | 3       |
+
+---
+
+## API Modules
+
+### Authentication
+
+* POST /auth/register
+* POST /auth/login
+* POST /auth/refresh-token
+* POST /auth/change-password
+* POST /auth/forgot-password
+* POST /auth/reset-password
+
+### Vendor
+
+* POST /vendors/create-profile
+* GET /vendors/profile
+* PUT /vendors/update-profile
+* GET /vendors/dashboard
+
+### Category
+
+* CRUD Operations
+
+### Product
+
+* CRUD Operations
+
+### Cart
+
+* Add/View/Remove Cart
+
+### Orders
+
+* Place Order
+* Order History
+* Order Details
+* Cancel Order
+
+### Payment
+
+* Create Payment
+* Payment History
+
+### Inventory
+
+* Inventory Logs
+* Stock Management
+
+### Reviews
+
+* Add/Update/Delete/View Reviews
+
+### Wishlist
+
+* Add/View/Remove Wishlist
+
+### Reports
+
+* Admin Dashboard
+* Vendor Dashboard
+
+### Search
+
+* Search Products
+* Apply Filters
+
+---
+
+## Audit Logging
+
+The system automatically tracks:
+
+* User Login
+* Product Creation
+* Product Update
+* Product Delete
+* Order Creation
+* Order Cancellation
+
+---
+
+## Testing
+
+The APIs were tested using:
+
+* Swagger UI
+* MySQL Workbench
+
+---
+
+## Author
+
+**Akhil**
+
+---
+
+## License
+
+This project is developed for learning and assignment purposes.
